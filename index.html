@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SILENT PROTOCOL - Operação Oculta</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['Share Tech Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            red: '#ff003c',
+                            darkRed: '#990024',
+                            glow: '#ff3366',
+                            bgBlack: '#050505',
+                            cardBg: '#0d0d0d'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #050505;
+            background-image:
+                radial-gradient(circle at 50% 12%, rgba(255, 0, 60, 0.15) 0%, rgba(5, 5, 5, 1) 50%),
+                radial-gradient(circle at 50% 80%, rgba(255, 0, 60, 0.08) 0%, rgba(5, 5, 5, 1) 60%);
+            background-attachment: fixed;
+        }
+
+        .scanlines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(18,16,16,0) 50%, rgba(0,0,0,0.2) 50%);
+            background-size: 100% 4px;
+            z-index: 999;
+            pointer-events: none;
+            opacity: 0.35;
+        }
+
+        .neon-text-red {
+            text-shadow: 0 0 8px rgba(255,0,60,0.8), 0 0 20px rgba(255,0,60,0.4);
+        }
+
+        .box-glow-red {
+            box-shadow: 0 0 15px rgba(255,0,60,0.25);
+            border: 1px solid rgba(255,0,60,0.3);
+        }
+
+        .box-glow-premium {
+            box-shadow: 0 0 25px rgba(255,0,60,0.4);
+            border: 1px solid rgba(255,0,60,0.6);
+        }
+
+        @keyframes pulseGlow {
+            0%,100% {
+                transform: scale(1);
+                box-shadow: 0 0 15px rgba(255,0,60,0.6);
+            }
+            50% {
+                transform: scale(1.02);
+                box-shadow: 0 0 25px rgba(255,0,60,0.9);
+            }
+        }
+
+        .animate-pulse-glow {
+            animation: pulseGlow 2s infinite ease-in-out;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .faq-answer.open {
+            max-height: 500px;
+        }
+    </style>
+</head>
+
+<body class="text-gray-100 antialiased font-sans">
+
+<div class="scanlines"></div>
+
+<header class="sticky top-0 z-50 py-2 px-4 text-center border-b border-brand-red/20 bg-black/90 backdrop-blur-md">
+    <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono tracking-wider">
+
+        <div class="flex items-center gap-2 text-brand-red">
+            <span class="relative flex h-2.5 w-2.5">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-brand-red"></span>
+            </span>
+            <span class="uppercase">TRANSMISSÃO CRIPTOGRAFADA ATIVA</span>
+        </div>
+
+        <div class="flex items-center gap-2 bg-brand-red/10 px-3 py-1 rounded border border-brand-red/30">
+            <span class="text-white/70">Acesso Expira em:</span>
+            <span id="countdown-header" class="text-brand-red font-bold neon-text-red">09:59</span>
+        </div>
+
+    </div>
+</header>
+
+<!-- HERO SECTION -->
+<section class="relative pt-12 pb-16 px-4 max-w-4xl mx-auto text-center">
+
+    <div class="inline-flex items-center gap-2 bg-zinc-900/90 border border-zinc-800 px-3.5 py-1.5 rounded-full text-xs font-mono text-zinc-400 mb-6 uppercase tracking-widest">
+        <i class="fa-solid fa-shield-halved text-brand-red"></i>
+        Acesso Restrito ao Sistema
+    </div>
+
+    <h1 class="font-mono text-3xl sm:text-5xl font-black tracking-tight text-white mb-1 uppercase">
+        SILENT <span class="text-brand-red neon-text-red">PROTOCOL</span>
+    </h1>
+
+    <p class="text-xs font-mono text-zinc-500 tracking-wider uppercase mb-8">
+        by <span class="text-zinc-300">silent_protocoll</span>
+    </p>
+
+    <h2 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white leading-tight mb-4 max-w-3xl mx-auto">
+        O método silencioso que transforma Instagram e TikTok em uma máquina de vendas sem precisar aparecer.
+    </h2>
+
+    <p class="text-zinc-400 text-sm sm:text-lg max-w-2xl mx-auto mb-8 leading-relaxed">
+        Aprenda o protocolo criptografado usado para gerar vendas diárias usando apenas o seu celular, conteúdo estratégico de alta atração e automações psicológicas invisíveis.
+    </p>
+
+    <div class="max-w-md mx-auto mb-6">
+        <a href="https://pay.kiwify.com.br/c2I7ErT" target="_blank" rel="noopener noreferrer"
+           class="animate-pulse-glow inline-flex w-full items-center justify-center gap-3 bg-brand-red hover:bg-brand-darkRed text-white font-extrabold text-base sm:text-lg py-4 px-6 rounded-md transition duration-200 uppercase tracking-wider shadow-[0_0_20px_rgba(255,0,60,0.5)]">
+            <i class="fa-solid fa-unlock-keyhole text-xl"></i>
+            LIBERAR ACESSO AGORA
+        </a>
+    </div>
+
+</section>
+
+<!-- SEÇÃO DE O QUE VOCÊ VAI APRENDER -->
+<section class="py-16 px-4 border-t border-zinc-900 bg-zinc-950/40 relative">
+    <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-12">
+            <span class="text-brand-red font-mono text-xs uppercase tracking-widest block mb-2">// O CONTEÚDO DO PROTOCOLO</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight uppercase">O QUE VOCÊ VAI RECEBER</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Card 1 -->
+            <div class="bg-zinc-900/50 border border-zinc-800 p-6 rounded-lg hover:border-brand-red/40 transition duration-300">
+                <div class="text-brand-red text-3xl mb-4">
+                    <i class="fa-solid fa-user-slash"></i>
+                </div>
+                <h3 class="text-white font-bold text-lg mb-2">Estrutura Faceless</h3>
+                <p class="text-zinc-400 text-sm">Aprenda a criar páginas magnéticas no Instagram e TikTok sem colocar seu rosto ou voz real. Proteja sua identidade 100%.</p>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="bg-zinc-900/50 border border-zinc-800 p-6 rounded-lg hover:border-brand-red/40 transition duration-300">
+                <div class="text-brand-red text-3xl mb-4">
+                    <i class="fa-solid fa-gears"></i>
+                </div>
+                <h3 class="text-white font-bold text-lg mb-2">Engrenagem de Conteúdo</h3>
+                <p class="text-zinc-400 text-sm">Como encontrar e editar vídeos virais que hipnotizam a atenção do público em poucos segundos usando apenas aplicativos gratuitos.</p>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="bg-zinc-900/50 border border-zinc-800 p-6 rounded-lg hover:border-brand-red/40 transition duration-300">
+                <div class="text-brand-red text-3xl mb-4">
+                    <i class="fa-solid fa-robot"></i>
+                </div>
+                <h3 class="text-white font-bold text-lg mb-2">Automação Invisível</h3>
+                <p class="text-zinc-400 text-sm">Configure robôs inteligentes gratuitos que respondem aos comentários dos clientes e fecham as vendas no automático no seu chat.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SEÇÃO DE DEPOIMENTOS COM FOTO REAL -->
+<section id="depoimentos" class="py-16 px-4 border-t border-zinc-900 bg-black relative">
+    <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-12">
+            <span class="text-brand-red font-mono text-xs uppercase tracking-widest block mb-2">// RELATÓRIOS DE SUCESSO</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight uppercase">QUEM JÁ DESTRAVOU O PROTOCOLO</h2>
+            <p class="text-zinc-500 text-sm mt-2">Pessoas reais que saíram do absoluto zero e geraram lucros consistentes sem precisar aparecer na internet.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Depoimento 1 -->
+            <div class="bg-zinc-900/40 border border-zinc-800 p-6 rounded-lg flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center gap-1 text-yellow-500 mb-4">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-zinc-300 text-sm italic mb-6">"Eu sempre quis trabalhar com a internet, mas tinha pavor de gravar vídeos aparecendo. No primeiro mês aplicando o Silent Protocol, consegui lucrar R$ 3.840 apenas usando automações inteligentes no nicho de emagrecimento."</p>
+                </div>
+                <div class="flex items-center gap-3 border-t border-zinc-800 pt-4">
+                    <img class="w-10 h-10 rounded-full object-cover border border-brand-red/40" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=150&h=150&q=80" alt="Ana Paula">
+                    <div>
+                        <h4 class="text-white text-sm font-bold">Ana Paula Silva</h4>
+                        <span class="text-xs text-brand-red font-mono">@anapaula.mkt</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Depoimento 2 -->
+            <div class="bg-zinc-900/40 border border-zinc-800 p-6 rounded-lg flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center gap-1 text-yellow-500 mb-4">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-zinc-300 text-sm italic mb-6">"O método de viralização de reels deles é insano. Postei o primeiro vídeo estruturado como eles ensinam e ele pegou 1.2M de visualizações. Me rendeu mais de 230 vendas em uma única semana. Recomendo muito!"</p>
+                </div>
+                <div class="flex items-center gap-3 border-t border-zinc-800 pt-4">
+                    <img class="w-10 h-10 rounded-full object-cover border border-brand-red/40" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&h=150&q=80" alt="Lucas Martins">
+                    <div>
+                        <h4 class="text-white text-sm font-bold">Lucas Martins</h4>
+                        <span class="text-xs text-brand-red font-mono">@lucas_vendasocultas</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Depoimento 3 -->
+            <div class="bg-zinc-900/40 border border-zinc-800 p-6 rounded-lg flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center gap-1 text-yellow-500 mb-4">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <p class="text-zinc-300 text-sm italic mb-6">"Estava cansada de promessas de mercado que exigem mentoria cara. O Silent Protocol entrega tudo direto ao ponto, passo a passo, clique a clique. As aulas de automação valem 10x o valor cobrado."</p>
+                </div>
+                <div class="flex items-center gap-3 border-t border-zinc-800 pt-4">
+                    <img class="w-10 h-10 rounded-full object-cover border border-brand-red/40" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&h=150&q=80" alt="Beatriz Cavalcante">
+                    <div>
+                        <h4 class="text-white text-sm font-bold">Beatriz Cavalcante</h4>
+                        <span class="text-xs text-brand-red font-mono">@biacavalcante_</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SEÇÃO DE OFERTA COM SELOS DE SEGURANÇA E GARANTIA INTEGRADOS -->
+<section id="oferta" class="py-16 px-4 bg-black relative border-t border-zinc-900">
+    <div class="max-w-md mx-auto text-center">
+        <div class="bg-zinc-950 border-2 border-brand-red rounded-xl p-8 box-glow-premium relative">
+
+            <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-brand-red text-white font-mono text-[10px] font-bold tracking-widest px-4 py-1.5 rounded-full uppercase">
+                OFERTA TEMPORÁRIA RESTRITA
+            </div>
+
+            <h3 class="font-mono text-xl text-white tracking-widest mt-4 mb-2">
+                SILENT PROTOCOL
+            </h3>
+
+            <div class="bg-brand-red/10 border border-brand-red/20 py-2.5 px-4 rounded mb-6 font-mono text-xs">
+                <span class="text-zinc-400 block mb-1">Essa condição expira em:</span>
+                <span id="countdown-offer" class="text-brand-red text-lg font-bold tracking-wider neon-text-red">09:59</span>
+            </div>
+
+            <div class="mb-6">
+                <span class="text-sm text-zinc-500 line-through">De R$ 197,00</span>
+
+                <div class="text-white font-extrabold text-4xl sm:text-5xl my-1">
+                    R$ 47,00
+                </div>
+
+                <span class="text-xs text-brand-red font-mono block">
+                    Pagamento único • Sem mensalidades
+                </span>
+            </div>
+
+            <a href="https://pay.kiwify.com.br/c2I7ErT" target="_blank" rel="noopener noreferrer"
+               class="inline-flex w-full items-center justify-center gap-2 bg-brand-red hover:bg-brand-darkRed text-white font-black text-lg py-4 px-6 rounded-md transition duration-200 uppercase tracking-widest shadow-[0_0_20px_rgba(255,0,60,0.6)] mb-6">
+                <i class="fa-solid fa-cart-shopping"></i>
+                QUERO ACESSAR O MÉTODO
+            </a>
+
+            <!-- Selos Internos de Compra Segura -->
+            <div class="grid grid-cols-2 gap-4 pt-4 border-t border-zinc-900 text-left">
+                <div class="flex items-center gap-2 text-zinc-400">
+                    <i class="fa-solid fa-shield-halved text-brand-red text-lg"></i>
+                    <div>
+                        <h4 class="text-white font-bold text-xs">Acesso Imediato</h4>
+                        <p class="text-[10px] text-zinc-500">Envio imediato via e-mail</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2 text-zinc-400">
+                    <i class="fa-solid fa-lock text-brand-red text-lg"></i>
+                    <div>
+                        <h4 class="text-white font-bold text-xs">Ambiente Seguro</h4>
+                        <p class="text-[10px] text-zinc-500">Dados criptografados SSL</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Seção de Garantia de 7 dias -->
+        <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4 bg-zinc-950/60 border border-zinc-900 rounded-lg p-5">
+            <div class="text-brand-red text-4xl">
+                <i class="fa-solid fa-award"></i>
+            </div>
+            <div class="text-left text-sm">
+                <h4 class="text-white font-bold uppercase tracking-wider mb-1">Garantia Blindada de 7 dias</h4>
+                <p class="text-zinc-400 text-xs leading-relaxed">Não corra riscos. Se em até 7 dias você achar que o protocolo não é para você, basta solicitar o reembolso e devolvemos 100% do seu dinheiro de forma imediata.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- SEÇÃO DE FAQ INTERATIVO CORRIGIDA -->
+<section id="faq" class="py-16 px-4 bg-zinc-950 border-t border-zinc-900">
+    <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-10">
+            <span class="text-brand-red font-mono text-xs uppercase tracking-widest block mb-2">// PERGUNTAS FREQUENTES</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight uppercase">TIRE SUAS DÚVIDAS</h2>
+        </div>
+
+        <div class="space-y-4">
+            <!-- FAQ Item 1 -->
+            <div class="border border-zinc-800 bg-zinc-900/30 rounded-lg overflow-hidden transition duration-200">
+                <button onclick="toggleFaq('faq1')" class="w-full flex items-center justify-between p-5 text-left text-white font-bold font-mono text-sm sm:text-base focus:outline-none">
+                    <span>1. PRECISO APARECER OU FALAR NOS VÍDEOS?</span>
+                    <i id="icon-faq1" class="fa-solid fa-chevron-down text-brand-red transition-transform duration-300"></i>
+                </button>
+                <div id="faq1" class="faq-answer">
+                    <div class="p-5 pt-0 text-zinc-400 text-sm leading-relaxed border-t border-zinc-900">
+                        Não. O Silent Protocol foi projetado especificamente para que você trabalhe de forma 100% anônima. Você aprenderá como usar imagens, narrações sintetizadas de alta tecnologia, músicas e automações de texto para vender sem precisar de câmera, microfone ou de expor sua imagem pessoal.
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Item 2 -->
+            <div class="border border-zinc-800 bg-zinc-900/30 rounded-lg overflow-hidden transition duration-200">
+                <button onclick="toggleFaq('faq2')" class="w-full flex items-center justify-between p-5 text-left text-white font-bold font-mono text-sm sm:text-base focus:outline-none">
+                    <span>2. PRECISO TER UM COMPUTADOR?</span>
+                    <i id="icon-faq2" class="fa-solid fa-chevron-down text-brand-red transition-transform duration-300"></i>
+                </button>
+                <div id="faq2" class="faq-answer">
+                    <div class="p-5 pt-0 text-zinc-400 text-sm leading-relaxed border-t border-zinc-900">
+                        Não. Toda a engrenagem, desde a edição dos vídeos de alta atração até as automações com robôs de vendas, pode ser configurada e operada diretamente do seu celular.
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Item 3 -->
+            <div class="border border-zinc-800 bg-zinc-900/30 rounded-lg overflow-hidden transition duration-200">
+                <button onclick="toggleFaq('faq3')" class="w-full flex items-center justify-between p-5 text-left text-white font-bold font-mono text-sm sm:text-base focus:outline-none">
+                    <span>3. COMO VOU RECEBER O ACESSO AO MÉTODO?</span>
+                    <i id="icon-faq3" class="fa-solid fa-chevron-down text-brand-red transition-transform duration-300"></i>
+                </button>
+                <div id="faq3" class="faq-answer">
+                    <div class="p-5 pt-0 text-zinc-400 text-sm leading-relaxed border-t border-zinc-900">
+                        O envio é 100% digital e automático. Imediatamente após a confirmação do pagamento, você receberá um e-mail com todos os dados de acesso exclusivos à plataforma de membros. Pagamentos via PIX ou Cartão liberam o acesso em menos de 2 minutos.
+                    </div>
+                </div>
+            </div>
+
+            <!-- FAQ Item 4 -->
+            <div class="border border-zinc-800 bg-zinc-900/30 rounded-lg overflow-hidden transition duration-200">
+                <button onclick="toggleFaq('faq4')" class="w-full flex items-center justify-between p-5 text-left text-white font-bold font-mono text-sm sm:text-base focus:outline-none">
+                    <span>4. SERVE PARA QUEM ESTÁ COMEÇANDO DO ZERO?</span>
+                    <i id="icon-faq4" class="fa-solid fa-chevron-down text-brand-red transition-transform duration-300"></i>
+                </button>
+                <div id="faq4" class="faq-answer">
+                    <div class="p-5 pt-0 text-zinc-400 text-sm leading-relaxed border-t border-zinc-900">
+                        Sim, com certeza. Criamos o material para pegar você pela mão, sem termos difíceis. Mostramos na tela do celular como cada aplicativo, robô e estratégia é configurado, bastando copiar e colar as ações.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER SEGURO PROFISSIONAL -->
+<footer class="py-12 px-4 border-t border-zinc-900 bg-zinc-950 text-center text-xs text-zinc-500">
+    <div class="max-w-4xl mx-auto space-y-6">
+
+        <!-- Selos de Segurança adicionais no rodapé -->
+        <div class="flex flex-wrap items-center justify-center gap-6 md:gap-8 opacity-60">
+            <div class="flex items-center gap-1.5">
+                <i class="fa-solid fa-shield text-base text-brand-red"></i>
+                <span>SSL Secured 256-Bit</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+                <i class="fa-solid fa-lock text-base text-brand-red"></i>
+                <span>Compra Protegida e Criptografada</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+                <i class="fa-solid fa-user-shield text-base text-brand-red"></i>
+                <span>Privacidade de Dados Garantida</span>
+            </div>
+        </div>
+
+        <p class="max-w-2xl mx-auto leading-relaxed">
+            Este site não é afiliado à Meta Platforms Inc., ao Instagram ou ao TikTok Inc. de nenhuma forma. Os resultados podem variar de pessoa para pessoa e dependem da aplicação direta das metodologias recomendadas.
+        </p>
+
+        <p class="font-mono text-[10px] uppercase tracking-wider">
+            &copy; 2026 SILENT PROTOCOL - Todos os direitos reservados.
+        </p>
+
+    </div>
+</footer>
+
+<script>
+const COUNTDOWN_TIME = 10 * 60;
+const STORAGE_KEY = 'silent_protocol_timer';
+
+function startTimer() {
+
+    let timeLeft;
+
+    const savedTime = localStorage.getItem(STORAGE_KEY);
+    const now = Math.floor(Date.now() / 1000);
+
+    if (savedTime) {
+
+        const targetTime = parseInt(savedTime, 10);
+        timeLeft = targetTime - now;
+
+        if (timeLeft <= 0) {
+            timeLeft = COUNTDOWN_TIME;
+            localStorage.setItem(
+                STORAGE_KEY,
+                (now + COUNTDOWN_TIME).toString()
+            );
+        }
+
+    } else {
+
+        timeLeft = COUNTDOWN_TIME;
+
+        localStorage.setItem(
+            STORAGE_KEY,
+            (now + COUNTDOWN_TIME).toString()
+        );
+    }
+
+    function updateDisplay() {
+
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+
+        const formattedTime =
+        `${minutes.toString().padStart(2,'0')}:${seconds.toString().padStart(2,'0')}`;
+
+        document.getElementById('countdown-header').textContent = formattedTime;
+        document.getElementById('countdown-offer').textContent = formattedTime;
+
+        if (timeLeft <= 0) {
+
+            timeLeft = COUNTDOWN_TIME;
+
+            localStorage.setItem(
+                STORAGE_KEY,
+                (Math.floor(Date.now() / 1000) + COUNTDOWN_TIME).toString()
+            );
+
+        } else {
+            timeLeft--;
+        }
+    }
+
+    updateDisplay();
+    setInterval(updateDisplay, 1000);
+}
+
+// Função interativa para abrir e fechar o FAQ
+function toggleFaq(id) {
+    const element = document.getElementById(id);
+    const icon = document.getElementById('icon-' + id);
+    
+    // Fecha outros FAQs abertos
+    const allAnswers = document.querySelectorAll('.faq-answer');
+    const allIcons = document.querySelectorAll('[id^="icon-faq"]');
+    
+    allAnswers.forEach(answer => {
+        if (answer.id !== id) {
+            answer.classList.remove('open');
+        }
+    });
+    
+    allIcons.forEach(ic => {
+        if (ic.id !== 'icon-' + id) {
+            ic.style.transform = 'rotate(0deg)';
+        }
+    });
+
+    // Toggle do FAQ selecionado
+    if (element.classList.contains('open')) {
+        element.classList.remove('open');
+        icon.style.transform = 'rotate(0deg)';
+    } else {
+        element.classList.add('open');
+        icon.style.transform = 'rotate(180deg)';
+    }
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+    startTimer();
+});
+</script>
+
+</body>
+</html>
